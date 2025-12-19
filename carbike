@@ -1,0 +1,32 @@
+package rentalapp;
+
+public class MainApp {
+
+    public static void main(String[] args) throws Exception {
+
+        RentalManager manager = new RentalManager();
+        manager.loadData();   // load previous data
+
+        // Add some vehicles
+        manager.addVehicle(new Car("C101", "Toyota Innova"));
+        manager.addVehicle(new Bike("B201", "Royal Enfield Classic"));
+
+        // Search a vehicle
+        Vehicle v = manager.searchVehicle("C101");
+
+        if (v != null) {
+            // Thread for booking
+            BookingThread bt = new BookingThread(v, 3, "Charu", "TN98L1234");
+            bt.start();
+            bt.join();   // wait for thread to finish
+        }
+
+        manager.saveData();  // save current state
+
+        // Show all vehicles
+        System.out.println("\nAll Vehicles:");
+        for (Vehicle x : manager.getAllVehicles()) {
+            System.out.println(x);
+        }
+    }
+}
